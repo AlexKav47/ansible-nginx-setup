@@ -12,10 +12,9 @@ A small Ansible project that installs Nginx and deploys a custom webpage on an U
 
 ## Requirements
 
-- Ubuntu or WSL
+- Ubuntu, WSL
 - Ansible
 - Python 3
-- Administrator access through `sudo`
 
 ## Project structure
 
