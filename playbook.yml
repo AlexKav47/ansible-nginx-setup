@@ -1,0 +1,36 @@
+---
+- name: Install and configure Nginx
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Deploy the custom webpage
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Ensure Nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Verify that the website responds
+      ansible.builtin.uri:
+        url: http://localhost
+        status_code: 200
+      register: website_check
+
+    - name: Display verification result
+      ansible.builtin.debug:
+        msg: "Website returned HTTP {{ website_check.status }}."

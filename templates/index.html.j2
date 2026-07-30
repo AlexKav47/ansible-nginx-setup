@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansible Nginx Demo</title>
+    <style>
+        body {
+            background: #1e293b;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 15vh;
+        }
+
+        .card {
+            background: #334155;
+            border-radius: 12px;
+            margin: auto;
+            max-width: 600px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Deployed with Ansible</h1>
+        <p>Nginx is running on {{ ansible_hostname }}.</p>
+        <p>Deployment date: {{ ansible_date_time.date }}</p>
+    </main>
+</body>
+</html>
